@@ -1,0 +1,66 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <strong>Products <span class="badge badge-secondary">{{vm.products.length}}</span></strong>
+    <div class="input-group" style="width: 320px;">
+      <input type="text" ng-model="vm.search" class="form-control" placeholder="Search name or brand...">
+      <div class="input-group-append">
+        <button class="btn btn-outline-secondary" type="button" ng-click="vm.loadAll()">Refresh</button>
+      </div>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-striped table-hover mb-0">
+      <thead class="thead-light">
+        <tr>
+          <th>Name</th>
+          <th>Brand</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Available</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="p in vm.products | filter: vm.searchFilter" ng-if="vm.products.length">
+          <td><a href="" ng-click="$event.preventDefault(); vm.getProduct(p.id)">{{p.name}}</a></td>
+          <td>{{p.brand}}</td>
+          <td>{{p.category}}</td>
+          <td>${{p.price}}</td>
+          <td>{{p.available ? 'Yes' : 'No'}}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" ng-click="vm.selectToEdit(p)">Edit</button>
+            <button class="btn btn-sm btn-danger" ng-click="vm.deleteProduct(p.id)">Delete</button>
+          </td>
+        </tr>
+        <tr ng-if="!vm.products.length">
+          <td colspan="6" class="text-center py-3">No products found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Product Details Modal (uses vm.selected) -->
+<div class="modal-overlay" ng-if="vm.selected" ng-click="vm.closeDetails()">
+  <div class="modal-dialog" ng-click="$event.stopPropagation()">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>{{vm.selected.name}}</strong>
+        <button class="btn btn-sm btn-outline-secondary" ng-click="vm.closeDetails()">Close</button>
+      </div>
+      <div class="card-body">
+        <p><strong>Description:</strong></p>
+        <p>{{vm.selected.description}}</p>
+        <p><strong>Brand:</strong> {{vm.selected.brand}}</p>
+        <p><strong>Category:</strong> {{vm.selected.category}}</p>
+        <p><strong>Price:</strong> ${{vm.selected.price}}</p>
+        <p><strong>Available:</strong> {{vm.selected.available ? 'Yes' : 'No'}}</p>
+        <p><strong>Quantity:</strong> {{vm.selected.quantity}}</p>
+        <p><strong>Date:</strong> {{vm.selected.date}}</p>
+      </div>
+      <div class="card-footer text-right">
+        <button class="btn btn-secondary" ng-click="vm.closeDetails()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

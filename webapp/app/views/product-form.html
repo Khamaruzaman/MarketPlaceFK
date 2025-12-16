@@ -1,0 +1,62 @@
+<div class="card">
+  <div class="card-header">
+    <strong>{{vm.isEditing ? 'Edit Product' : 'Add Product'}}</strong>
+  </div>
+  <div class="card-body">
+    <form name="productForm" ng-submit="vm.isEditing ? vm.updateProduct() : vm.addProduct()" novalidate>
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" class="form-control" ng-model="vm.formModel.name" required />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control" ng-model="vm.formModel.description" rows="3"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label>Brand</label>
+          <input type="text" class="form-control" ng-model="vm.formModel.brand" />
+        </div>
+        <div class="form-group col-md-6">
+          <label>Category</label>
+          <input type="text" class="form-control" ng-model="vm.formModel.category" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label>Price</label>
+          <input type="number" class="form-control" ng-model="vm.formModel.price" min="0" />
+        </div>
+        <div class="form-group col-md-4">
+          <label>Quantity</label>
+          <input type="number" class="form-control" ng-model="vm.formModel.quantity" min="0" />
+        </div>
+        <div class="form-group col-md-4">
+          <label>Available</label>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="availableCheck" ng-model="vm.formModel.available">
+            <label class="form-check-label" for="availableCheck">Available</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Image</label>
+        <input type="file" accept="image/*" file-model="vm.formModel.imageFile" class="form-control-file" />
+        <div ng-if="vm.formModel.imagePreview">
+          <img ng-src="{{vm.formModel.imagePreview}}" class="img-thumbnail mt-2" style="max-height:160px;" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label>Date</label>
+          <input type="date" class="form-control" ng-model="vm.formModel.date" />
+        </div>
+        <div class="form-group col-md-6 d-flex align-items-end">
+          <button type="submit" class="btn btn-success mr-2">{{vm.isEditing ? 'Update' : 'Add'}}</button>
+          <button type="button" class="btn btn-secondary" ng-click="vm.resetForm()">Clear</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
